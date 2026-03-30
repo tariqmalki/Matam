@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - مطعم أمان</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== شريط التنقل ===== -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">مطعم أمان</span>
+            </a>
+            <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="menu.html">قائمة الطعام</a></li>
+                <li><a href="awareness.html">التوعية</a></li>
+                <li><a href="contact.html" class="active">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== عنوان الصفحة ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>تواصل معنا</h1>
+            <p>نحن هنا لمساعدتك والإجابة على استفساراتك</p>
+        </div>
+    </section>
+
+    <!-- ===== نموذج التواصل ===== -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- نموذج التواصل -->
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" name="name" required placeholder="أدخل اسمك الكامل">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required placeholder="example@email.com" dir="ltr">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" placeholder="05XXXXXXXX" dir="ltr">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">سبب التواصل</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">اختر السبب</option>
+                                <option value="ingredient-check">أحتاج التأكد من مكونات الوجبة</option>
+                                <option value="custom-meal">أريد تخصيص وجبة خاصة</option>
+                                <option value="allergy-info">استفسار عن مسببات الحساسية</option>
+                                <option value="feedback">ملاحظات أو اقتراحات</option>
+                                <option value="complaint">شكوى</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+
+                        <!-- حقل ديناميكي يظهر عند اختيار التأكد من المكونات -->
+                        <div class="form-group" id="mealNameGroup" style="display: none;">
+                            <label for="mealName">اسم الوجبة المراد التأكد منها</label>
+                            <input type="text" id="mealName" name="mealName" placeholder="اكتب اسم الوجبة">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="allergies">أنواع الحساسية لديك (اختياري)</label>
+                            <div class="allergy-checkboxes">
+                                <label class="inline-checkbox">
+                                    <input type="checkbox" name="allergies" value="الفول السوداني">
+                                    <span>🥜 الفول السوداني</span>
+                                </label>
+                                <label class="inline-checkbox">
+                                    <input type="checkbox" name="allergies" value="المكسرات">
+                                    <span>🌰 المكسرات</span>
+                                </label>
+                                <label class="inline-checkbox">
+                                    <input type="checkbox" name="allergies" value="الحليب">
+                                    <span>🥛 الحليب</span>
+                                </label>
+                                <label class="inline-checkbox">
+                                    <input type="checkbox" name="allergies" value="البيض">
+                                    <span>🥚 البيض</span>
+                                </label>
+                                <label class="inline-checkbox">
+                                    <input type="checkbox" name="allergies" value="القمح">
+                                    <span>🌾 القمح (الجلوتين)</span>
+                                </label>
+                                <label class="inline-checkbox">
+                                    <input type="checkbox" name="allergies" value="السمك">
+                                    <span>🐟 السمك</span>
+                                </label>
+                                <label class="inline-checkbox">
+                                    <input type="checkbox" name="allergies" value="المحار">
+                                    <span>🦐 المحار</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">رسالتك</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="اكتب رسالتك هنا..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">إرسال الرسالة</button>
+                    </form>
+
+                    <!-- رسالة النجاح -->
+                    <div class="success-message" id="successMessage" style="display: none;">
+                        <div class="success-icon">✅</div>
+                        <h3>تم إرسال رسالتك بنجاح!</h3>
+                        <p>سنتواصل معك في أقرب وقت ممكن. سلامتك تهمنا.</p>
+                    </div>
+                </div>
+
+                <!-- معلومات التواصل -->
+                <div class="contact-info">
+                    <div class="info-box">
+                        <h3>📞 اتصل بنا</h3>
+                        <p>للاستفسارات العاجلة عن مكونات الوجبات</p>
+                        <a href="tel:+966500000000" class="contact-link">+966 50 000 0000</a>
+                    </div>
+                    <div class="info-box">
+                        <h3>📧 البريد الإلكتروني</h3>
+                        <p>للاستفسارات العامة</p>
+                        <a href="mailto:info@aman-restaurant.com" class="contact-link">info@aman-restaurant.com</a>
+                    </div>
+                    <div class="info-box">
+                        <h3>📍 العنوان</h3>
+                        <p>الرياض، المملكة العربية السعودية</p>
+                        <p>شارع الملك فهد، حي العليا</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>🕐 ساعات العمل</h3>
+                        <p>السبت - الخميس: 11:00 ص - 11:00 م</p>
+                        <p>الجمعة: 1:00 م - 11:00 م</p>
+                    </div>
+                    <div class="info-box info-box-highlight">
+                        <h3>⚠️ ملاحظة مهمة</h3>
+                        <p>
+                            إذا كنت تعاني من حساسية شديدة تجاه أي نوع من الطعام،
+                            يرجى الاتصال بنا مباشرة قبل الطلب للتأكد من سلامة وجبتك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== التذييل ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🍽️</span>
+                    <span class="logo-text">مطعم أمان</span>
+                    <p>وجبات آمنة ولذيذة لمن يعاني من حساسية الطعام</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="menu.html">قائمة الطعام</a></li>
+                        <li><a href="awareness.html">التوعية</a></li>
+                        <li><a href="contact.html">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <p>📞 +966 50 000 0000</p>
+                    <p>📧 info@aman-restaurant.com</p>
+                    <p>📍 الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 مطعم أمان - جميع الحقوق محفوظة</p>
+                <p class="disclaimer">
+                    تنبيه: المعلومات المقدمة على هذا الموقع لأغراض إرشادية فقط ولا تغني عن استشارة الطبيب المختص.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

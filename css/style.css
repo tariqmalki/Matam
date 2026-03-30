@@ -1,0 +1,1361 @@
+/* ===================================
+   مطعم أمان - ملف الأنماط الرئيسي
+   موقع مخصص لسلامة مرضى حساسية الطعام
+   =================================== */
+
+/* ===== إعادة التعيين والأساسيات ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* الألوان الأساسية */
+    --primary: #2e7d32;
+    --primary-light: #4caf50;
+    --primary-dark: #1b5e20;
+    --secondary: #00897b;
+    --accent: #ff8f00;
+    --danger: #c62828;
+    --danger-light: #ffebee;
+    --warning: #f57f17;
+    --warning-light: #fff8e1;
+    --success: #2e7d32;
+    --success-light: #e8f5e9;
+
+    /* الألوان المحايدة */
+    --white: #ffffff;
+    --gray-50: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #eeeeee;
+    --gray-300: #e0e0e0;
+    --gray-400: #bdbdbd;
+    --gray-500: #9e9e9e;
+    --gray-600: #757575;
+    --gray-700: #616161;
+    --gray-800: #424242;
+    --gray-900: #212121;
+
+    /* الخطوط */
+    --font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.5rem;
+
+    /* المسافات */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+
+    /* الظلال */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+    /* حدود مستديرة */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 50%;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.7;
+    color: var(--gray-800);
+    background-color: var(--gray-50);
+    direction: rtl;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== الحاوية ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* ===== الأزرار ===== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    color: var(--primary);
+}
+
+.btn-lg {
+    padding: 16px 40px;
+    font-size: var(--font-size-lg);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ===== شريط التنقل ===== */
+.navbar {
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo:hover {
+    color: var(--primary);
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.nav-links a {
+    color: var(--gray-700);
+    font-weight: 500;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+    background-color: var(--success-light);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--gray-700);
+    padding: var(--spacing-sm);
+}
+
+/* ===== القسم الرئيسي (Hero) ===== */
+.hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--secondary) 100%);
+    color: var(--white);
+    padding: var(--spacing-3xl) 0;
+    text-align: center;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.3;
+}
+
+.hero-subtitle {
+    font-size: var(--font-size-lg);
+    max-width: 700px;
+    margin: 0 auto var(--spacing-xl);
+    opacity: 0.95;
+    line-height: 1.8;
+}
+
+/* ===== رسالة التوعية ===== */
+.awareness-banner {
+    padding: var(--spacing-2xl) 0;
+}
+
+.awareness-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-xl);
+    background-color: var(--warning-light);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+}
+
+.awareness-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.awareness-text h2 {
+    color: var(--warning);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-2xl);
+}
+
+.awareness-text p {
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-sm);
+}
+
+.warning-text {
+    background-color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    border-right: 4px solid var(--danger);
+    font-weight: 600;
+    color: var(--danger) !important;
+    margin-top: var(--spacing-md) !important;
+}
+
+/* ===== مسببات الحساسية ===== */
+.allergens-section {
+    padding: var(--spacing-3xl) 0;
+    background-color: var(--white);
+}
+
+.section-title {
+    text-align: center;
+    font-size: var(--font-size-3xl);
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-sm);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--gray-600);
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.allergens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--spacing-lg);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.allergen-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    background-color: var(--gray-50);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--gray-200);
+    transition: all 0.3s ease;
+}
+
+.allergen-item:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.allergen-icon {
+    font-size: 2.5rem;
+}
+
+.allergen-name {
+    font-weight: 600;
+    color: var(--gray-800);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+/* ===== لماذا نحن ===== */
+.features-section {
+    padding: var(--spacing-3xl) 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-2xl);
+}
+
+.feature-card {
+    background-color: var(--white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.feature-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+}
+
+.feature-card p {
+    color: var(--gray-600);
+}
+
+/* ===== دعوة للعمل (CTA) ===== */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--white);
+    padding: var(--spacing-3xl) 0;
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.cta-section p {
+    font-size: var(--font-size-lg);
+    opacity: 0.95;
+    margin-bottom: var(--spacing-xl);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ===== عنوان الصفحة ===== */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: var(--white);
+    padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.page-header p {
+    font-size: var(--font-size-lg);
+    opacity: 0.9;
+}
+
+/* ===== فلترة الحساسية ===== */
+.filter-section {
+    padding: var(--spacing-2xl) 0;
+}
+
+.filter-card {
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--primary-light);
+}
+
+.filter-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-xl);
+}
+
+.filter-subtitle {
+    color: var(--gray-600);
+    margin-bottom: var(--spacing-lg);
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.filter-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: 10px 18px;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    background-color: var(--white);
+}
+
+.filter-checkbox:hover {
+    border-color: var(--primary-light);
+    background-color: var(--success-light);
+}
+
+.filter-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.filter-checkbox input[type="checkbox"]:checked + .checkbox-custom {
+    transform: scale(1.2);
+}
+
+.filter-checkbox input[type="checkbox"]:checked ~ .checkbox-label {
+    font-weight: 700;
+}
+
+.filter-checkbox.active {
+    background-color: var(--danger-light);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.checkbox-custom {
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+}
+
+.checkbox-label {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+.filter-result-message {
+    background-color: var(--success-light);
+    color: var(--success);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-align: center;
+    margin-top: var(--spacing-md);
+    font-size: var(--font-size-lg);
+    border: 2px solid var(--primary-light);
+}
+
+/* ===== تحذير عام ===== */
+.general-warning {
+    background-color: var(--warning-light);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    text-align: center;
+    font-weight: 600;
+    color: var(--warning);
+    margin: var(--spacing-lg) 0;
+}
+
+/* ===== قائمة الوجبات ===== */
+.menu-section {
+    padding: var(--spacing-xl) 0 var(--spacing-3xl);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+/* بطاقة الوجبة */
+.meal-card {
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 2px solid var(--gray-200);
+}
+
+.meal-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.meal-card.safe {
+    border-color: var(--primary-light);
+}
+
+.meal-card.unsafe {
+    opacity: 0.3;
+    filter: grayscale(0.5);
+    pointer-events: none;
+}
+
+.meal-card.safe .meal-safe-badge {
+    display: flex;
+}
+
+.meal-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.meal-content {
+    padding: var(--spacing-lg);
+}
+
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-sm);
+}
+
+.meal-name {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.meal-price {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.meal-description {
+    color: var(--gray-600);
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-sm);
+}
+
+.meal-ingredients {
+    margin-bottom: var(--spacing-md);
+}
+
+.meal-ingredients h4 {
+    font-size: var(--font-size-sm);
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-xs);
+}
+
+.meal-ingredients p {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+/* أيقونات مسببات الحساسية في البطاقة */
+.meal-allergens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.allergen-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--radius-xl);
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--danger-light);
+    color: var(--danger);
+    border: 1px solid #ef9a9a;
+}
+
+.allergen-badge-icon {
+    font-size: 0.9rem;
+}
+
+/* تحذير التلوث المتبادل */
+.cross-contamination {
+    background-color: var(--warning-light);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.75rem;
+    color: var(--warning);
+    font-weight: 500;
+    border-right: 3px solid var(--accent);
+}
+
+/* شارة الوجبة الآمنة */
+.meal-safe-badge {
+    display: none;
+    align-items: center;
+    gap: var(--spacing-sm);
+    background-color: var(--success-light);
+    color: var(--success);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-md);
+}
+
+/* لا توجد نتائج */
+.no-results {
+    text-align: center;
+    padding: var(--spacing-3xl);
+}
+
+.no-results-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.no-results h3 {
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-sm);
+}
+
+.no-results p {
+    color: var(--gray-500);
+}
+
+/* ===== تخصيص وجبة ===== */
+.customize-section {
+    padding: 0 0 var(--spacing-3xl);
+}
+
+.customize-card {
+    background: linear-gradient(135deg, var(--success-light) 0%, #e0f2f1 100%);
+    border: 2px solid var(--primary-light);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    text-align: center;
+}
+
+.customize-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.customize-card p {
+    color: var(--gray-600);
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-lg);
+}
+
+/* ===== صفحة التوعية ===== */
+.awareness-content {
+    padding: var(--spacing-2xl) 0 var(--spacing-3xl);
+}
+
+.info-card {
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-xl);
+    overflow: hidden;
+}
+
+.info-card-emergency {
+    border: 2px solid var(--danger);
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background-color: var(--gray-50);
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.info-card-emergency .info-header {
+    background-color: var(--danger-light);
+    border-bottom-color: #ef9a9a;
+}
+
+.info-icon {
+    font-size: 2rem;
+}
+
+.info-header h2 {
+    font-size: var(--font-size-xl);
+    color: var(--gray-900);
+}
+
+.info-body {
+    padding: var(--spacing-xl);
+}
+
+.info-body p {
+    margin-bottom: var(--spacing-md);
+    color: var(--gray-700);
+}
+
+/* شبكة الأعراض */
+.symptoms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.symptom-card {
+    background-color: var(--gray-50);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    border: 2px solid var(--gray-200);
+}
+
+.symptom-card h4 {
+    margin-bottom: var(--spacing-md);
+    color: var(--gray-800);
+}
+
+.symptom-card ul {
+    list-style: disc;
+    padding-right: var(--spacing-lg);
+}
+
+.symptom-card ul li {
+    margin-bottom: var(--spacing-xs);
+    color: var(--gray-600);
+}
+
+.symptom-severe {
+    border-color: var(--danger);
+    background-color: var(--danger-light);
+}
+
+.symptom-severe h4 {
+    color: var(--danger);
+}
+
+.emergency-note {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--white);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    color: var(--danger);
+    border-right: 4px solid var(--danger);
+}
+
+/* جدول المقارنة */
+.comparison-table {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid var(--gray-200);
+    margin-top: var(--spacing-lg);
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 1fr;
+}
+
+.comparison-header {
+    background-color: var(--primary);
+    color: var(--white);
+    font-weight: 700;
+}
+
+.comparison-cell {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--gray-200);
+    font-size: var(--font-size-sm);
+}
+
+.comparison-label {
+    font-weight: 700;
+    background-color: var(--gray-50);
+    color: var(--gray-800);
+}
+
+.comparison-row:last-child .comparison-cell {
+    border-bottom: none;
+}
+
+/* تفاصيل مسببات الحساسية */
+.allergen-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.allergen-detail-card {
+    background-color: var(--gray-50);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    border: 2px solid var(--gray-200);
+    transition: all 0.3s ease;
+}
+
+.allergen-detail-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-md);
+}
+
+.allergen-detail-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+.allergen-detail-card h4 {
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.allergen-detail-card p {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    margin-bottom: 0;
+}
+
+/* خطوات الطوارئ */
+.emergency-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--gray-50);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--gray-200);
+}
+
+.step-critical {
+    background-color: var(--danger-light);
+    border-color: var(--danger);
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+}
+
+.step-critical .step-number {
+    background-color: var(--danger);
+}
+
+.step-content h4 {
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-xs);
+}
+
+.step-content p {
+    color: var(--gray-600);
+    font-size: var(--font-size-sm);
+    margin-bottom: 0;
+}
+
+/* نصائح الوقاية */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.tip {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--success-light);
+    border-radius: var(--radius-md);
+    border: 1px solid #a5d6a7;
+}
+
+.tip-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.tip p {
+    margin-bottom: 0;
+    font-size: var(--font-size-sm);
+    color: var(--gray-700);
+}
+
+/* ===== صفحة التواصل ===== */
+.contact-section {
+    padding: var(--spacing-2xl) 0 var(--spacing-3xl);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--spacing-2xl);
+    align-items: start;
+}
+
+.contact-form-wrapper {
+    background-color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+    color: var(--gray-800);
+    background-color: var(--white);
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.allergy-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.inline-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 6px 14px;
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: var(--font-size-sm);
+}
+
+.inline-checkbox:hover {
+    border-color: var(--primary-light);
+}
+
+.inline-checkbox input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+.inline-checkbox input[type="checkbox"]:checked + span {
+    font-weight: 700;
+}
+
+.success-message {
+    text-align: center;
+    padding: var(--spacing-2xl);
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.success-message h3 {
+    color: var(--primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.info-box {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.info-box h3 {
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-base);
+}
+
+.info-box p {
+    color: var(--gray-600);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.info-box-highlight {
+    background-color: var(--warning-light);
+    border: 2px solid var(--accent);
+}
+
+.info-box-highlight p {
+    color: var(--gray-700);
+}
+
+.contact-link {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: var(--spacing-xs);
+}
+
+/* ===== التذييل ===== */
+.footer {
+    background-color: var(--gray-900);
+    color: var(--gray-400);
+    padding: var(--spacing-2xl) 0 var(--spacing-lg);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.footer-brand .logo-text {
+    color: var(--white);
+    font-size: var(--font-size-xl);
+}
+
+.footer-brand .logo-icon {
+    font-size: 1.5rem;
+}
+
+.footer-brand p {
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.footer h4 {
+    color: var(--white);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-links ul li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-links ul li a {
+    color: var(--gray-400);
+    font-size: var(--font-size-sm);
+    transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+    color: var(--white);
+}
+
+.footer-contact p {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--gray-700);
+    padding-top: var(--spacing-lg);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.disclaimer {
+    color: var(--gray-500);
+    font-size: 0.75rem !important;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== التجاوب (Responsive) ===== */
+
+/* أجهزة التابلت */
+@media (max-width: 900px) {
+    .hero-content h1 {
+        font-size: var(--font-size-3xl);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .comparison-row {
+        grid-template-columns: 100px 1fr 1fr;
+    }
+
+    .comparison-cell {
+        padding: var(--spacing-sm);
+        font-size: 0.75rem;
+    }
+}
+
+/* الهواتف المحمولة */
+@media (max-width: 640px) {
+    /* شريط التنقل المتجاوب */
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        left: 0;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow-lg);
+        gap: var(--spacing-sm);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: var(--spacing-md);
+        text-align: center;
+    }
+
+    /* Hero */
+    .hero {
+        padding: var(--spacing-2xl) 0;
+        min-height: auto;
+    }
+
+    .hero-content h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .hero-subtitle {
+        font-size: var(--font-size-base);
+    }
+
+    /* التوعية */
+    .awareness-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* الوجبات */
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* المقارنة */
+    .comparison-row {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-header {
+        display: none;
+    }
+
+    .comparison-label {
+        border-bottom: none;
+        padding-bottom: 0;
+        font-size: var(--font-size-sm);
+    }
+
+    .comparison-cell {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .comparison-row {
+        border-bottom: 2px solid var(--gray-200);
+        padding: var(--spacing-sm) 0;
+    }
+
+    /* الأزرار */
+    .btn-lg {
+        padding: 14px 24px;
+        font-size: var(--font-size-base);
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* العناوين */
+    .section-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .page-header h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    /* الفلاتر */
+    .filter-options {
+        gap: var(--spacing-sm);
+    }
+
+    .filter-checkbox {
+        padding: 8px 12px;
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* ===== حركات بسيطة ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.meal-card {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.meal-card:nth-child(2) { animation-delay: 0.1s; }
+.meal-card:nth-child(3) { animation-delay: 0.2s; }
+.meal-card:nth-child(4) { animation-delay: 0.3s; }
+.meal-card:nth-child(5) { animation-delay: 0.15s; }
+.meal-card:nth-child(6) { animation-delay: 0.25s; }

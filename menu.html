@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الطعام - مطعم أمان</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== شريط التنقل ===== -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">مطعم أمان</span>
+            </a>
+            <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="menu.html" class="active">قائمة الطعام</a></li>
+                <li><a href="awareness.html">التوعية</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== عنوان الصفحة ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>قائمة الطعام</h1>
+            <p>اختر وجبتك بأمان وثقة</p>
+        </div>
+    </section>
+
+    <!-- ===== فلترة الحساسية ===== -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-card">
+                <h2>🛡️ أنا أعاني من حساسية تجاه:</h2>
+                <p class="filter-subtitle">حدد مسببات الحساسية لديك وسنعرض لك فقط الوجبات الآمنة</p>
+                <div class="filter-options" id="allergyFilters">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="peanuts" data-name="الفول السوداني">
+                        <span class="checkbox-custom">🥜</span>
+                        <span class="checkbox-label">الفول السوداني</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="tree-nuts" data-name="المكسرات">
+                        <span class="checkbox-custom">🌰</span>
+                        <span class="checkbox-label">المكسرات</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="milk" data-name="الحليب">
+                        <span class="checkbox-custom">🥛</span>
+                        <span class="checkbox-label">الحليب</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="eggs" data-name="البيض">
+                        <span class="checkbox-custom">🥚</span>
+                        <span class="checkbox-label">البيض</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="wheat" data-name="القمح (الجلوتين)">
+                        <span class="checkbox-custom">🌾</span>
+                        <span class="checkbox-label">القمح (الجلوتين)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="fish" data-name="السمك">
+                        <span class="checkbox-custom">🐟</span>
+                        <span class="checkbox-label">السمك</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" value="shellfish" data-name="المحار">
+                        <span class="checkbox-custom">🦐</span>
+                        <span class="checkbox-label">المحار</span>
+                    </label>
+                </div>
+                <button class="btn btn-secondary" id="clearFilters">إزالة جميع الفلاتر</button>
+            </div>
+            <!-- رسالة تأكيد الفلترة -->
+            <div class="filter-result-message" id="filterMessage" style="display: none;">
+                ✅ تم اختيار وجبات آمنة بناءً على حالتك
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== تحذير عام ===== -->
+    <div class="container">
+        <div class="general-warning">
+            ⚠️ يرجى إبلاغ المطعم بحالتك قبل الطلب لضمان أعلى درجات السلامة.
+            قد يوجد احتمال للتلوث المتبادل في المطبخ رغم اتخاذنا جميع الاحتياطات.
+        </div>
+    </div>
+
+    <!-- ===== قائمة الوجبات ===== -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="menu-grid" id="menuGrid">
+                <!-- الوجبات تُضاف عبر JavaScript -->
+            </div>
+            <!-- رسالة عند عدم وجود وجبات مناسبة -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-icon">😔</div>
+                <h3>لا توجد وجبات مطابقة</h3>
+                <p>عذرًا، لا توجد وجبات خالية من جميع مسببات الحساسية المحددة.</p>
+                <p>يمكنك <a href="contact.html">التواصل معنا</a> لتخصيص وجبة خاصة بك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== تخصيص وجبة ===== -->
+    <section class="customize-section">
+        <div class="container">
+            <div class="customize-card">
+                <h2>🍳 تخصيص وجبتي</h2>
+                <p>لم تجد ما يناسبك؟ يمكنك طلب تخصيص وجبة حسب احتياجاتك الصحية</p>
+                <a href="contact.html" class="btn btn-primary">اطلب وجبة مخصصة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== التذييل ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🍽️</span>
+                    <span class="logo-text">مطعم أمان</span>
+                    <p>وجبات آمنة ولذيذة لمن يعاني من حساسية الطعام</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="menu.html">قائمة الطعام</a></li>
+                        <li><a href="awareness.html">التوعية</a></li>
+                        <li><a href="contact.html">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <p>📞 +966 50 000 0000</p>
+                    <p>📧 info@aman-restaurant.com</p>
+                    <p>📍 الرياض، المملكة العربية السعودية</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 مطعم أمان - جميع الحقوق محفوظة</p>
+                <p class="disclaimer">
+                    تنبيه: المعلومات المقدمة على هذا الموقع لأغراض إرشادية فقط ولا تغني عن استشارة الطبيب المختص.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
